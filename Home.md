@@ -9,6 +9,7 @@
 | Página | Descripción |
 |--------|-------------|
 | [🚀 Guía de Instalación](https://github.com/joelmiguelvalente/PHPost/wiki/🚀-Guía-Maestra:-Instalación-de-PHPost-v3) | Requisitos, permisos, base de datos y cuenta de administrador |
+| [🎨 Cómo crear un Theme](https://github.com/joelmiguelvalente/PHPost/wiki/🎨-Cómo-crear-un-Theme-para-PHPost) | Estructura, meta tags, variables y carga de assets |
 
 ---
 
