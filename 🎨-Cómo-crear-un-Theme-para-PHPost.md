@@ -9,35 +9,93 @@ Esta guía te lleva desde cero hasta tener un theme funcional.
 Tu theme debe vivir dentro de `/themes/` con la siguiente estructura:
 ```
 /themes/mi-theme/
-├── estilo.css          ← obligatorio, es el manifiesto del theme
-├── css/                ← hojas de estilo propias del theme
-├── js/                 ← scripts propios del theme
-└── images/             ← imágenes propias del theme
+├── info.theme           ← manifiesto del theme (obligatorio)
+├── screen.png           ← captura del theme (obligatoria)
+├── estilo.css           ← estilos globales del theme
+├── phpost.css           ← estilos base del sistema
+├── extras.css           ← estilos adicionales
+├── css/                 ← hojas de estilo por sección
+│   ├── home.css
+│   ├── posts.css
+│   ├── perfil.css
+│   └── ...
+├── js/                  ← scripts por sección
+│   ├── home.js
+│   ├── posts.js
+│   ├── perfil.js
+│   └── ...
+├── images/              ← imágenes del theme
+│   ├── icons/
+│   ├── backgrounds/
+│   └── ...
+└── templates/           ← plantillas Smarty
+    ├── t.home.tpl       ← plantilla principal de cada sección
+    ├── t.posts.tpl
+    ├── t.perfil.tpl
+    ├── sections/        ← header, footer, menú
+    │   ├── main_header.tpl
+    │   ├── main_footer.tpl
+    │   └── head_menu.tpl
+    └── modules/         ← módulos reutilizables
+        ├── posts/
+        ├── perfil/
+        └── ...
 ```
 
 ---
 
-## 🗂️ El archivo `estilo.css` (manifiesto)
+## 🗂️ El archivo `info.theme` (manifiesto)
 
-Para que PHPost reconozca tu theme, el archivo `estilo.css` **debe existir**
-en la raíz de la carpeta del theme y comenzar con este bloque de comentario:
-```css
-/**
- * @name  Nombre del Theme
- * @path  nombre-del-theme
- * @copy  Tu Nombre
- * @link  https://github.com/tu-usuario/tu-theme
-*/
+Para que PHPost reconozca tu theme, **debe existir** un archivo `info.theme`
+en la raíz de la carpeta del theme con el siguiente formato:
+
+```ini
+# Comentarios (opcional)
+NAME: Mi Theme
+PATH: mi-theme
+SCREENSHOT: screen.png
+AUTHOR: Tu Nombre
+VERSION: v1.0
+DESCRIPTION: Descripción breve de tu theme
+GITHUB: tu-usuario/tu-repo
+LINK: https://tu-sitio.com
+DEMO: https://demo.tu-sitio.com
 ```
 
-| Campo   | Descripción |
-|---------|-------------|
-| `@name` | Nombre legible del theme, puede tener espacios |
-| `@path` | Nombre de la carpeta, **sin espacios** |
-| `@copy` | Autor o equipo creador |
-| `@link` | Repositorio u otro enlace de referencia |
+### Claves requeridas
 
-> ⚠️ Si este comentario no existe o está mal formado, el theme no será reconocido por el sistema.
+| Clave | Descripción | Ejemplo |
+|-------|-------------|---------|
+| `NAME` | Nombre legible del theme (puede tener espacios) | `Mi Theme Personalizado` |
+| `PATH` | Nombre de la carpeta, **sin espacios ni tildes** | `mi-theme` |
+| `SCREENSHOT` | Nombre del archivo de captura (debe existir) | `screen.png` |
+| `AUTHOR` | Autor o equipo creador | `Tu Nombre` |
+| `VERSION` | Versión del theme | `v1.0` |
+
+### Claves opcionales
+
+| Clave | Descripción | Ejemplo |
+|-------|-------------|---------|
+| `DESCRIPTION` | Descripción breve del theme | `Un theme moderno y oscuro` |
+| `LINK` | URL del sitio o demo | `https://tu-sitio.com` |
+| `GITHUB` | Repositorio GitHub | `tu-usuario/tu-repo` |
+| `DEMO` | URL de demostración | `https://demo.tu-sitio.com` |
+
+> ⚠️ **Importante:** El valor de `PATH` debe coincidir **exactamente** con el nombre de la carpeta del theme.
+
+### Ejemplo completo
+
+```ini
+NAME: Dark Mode
+PATH: dark-mode
+SCREENSHOT: screenshot.png
+AUTHOR: PHPost Team
+VERSION: v1.0
+DESCRIPTION: Theme oscuro con acentos de color
+GITHUB: phpost/dark-theme
+LINK: https://phpost.example.com
+DEMO: https://dark.phpost.example.com
+```
 
 ---
 
@@ -155,8 +213,9 @@ no necesitás declararlas manualmente:
 ## ✅ Checklist para publicar tu theme
 
 - [ ] La carpeta está en `/themes/nombre-del-theme/`
-- [ ] Existe `estilo.css` con el bloque `@name`, `@path`, `@copy`, `@link`
-- [ ] El valor de `@path` coincide exactamente con el nombre de la carpeta
+- [ ] Existe `info.theme` con todas las claves requeridas (NAME, PATH, SCREENSHOT, AUTHOR, VERSION)
+- [ ] El valor de `PATH` coincide exactamente con el nombre de la carpeta
+- [ ] Existe un archivo de screenshot (SCREENSHOT) en la carpeta del theme
 - [ ] El `{meta}` está configurado en el `<head>` del template principal
 - [ ] Probaste en distintas resoluciones (mobile, tablet, desktop)
 - [ ] Verificaste que no hay rutas absolutas hardcodeadas (usá siempre `{$tsRoutes.*}`)

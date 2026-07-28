@@ -1,1 +1,75 @@
-<p>Instalar tu comunidad no es solo "subir y hacer clic". Para que tu sitio sea estable, rápido y seguro desde el primer segundo, sigue estos pasos optimizados.</p><p></p><h3>📋 Requisitos Previos (Checklist)</h3><p>Antes de empezar, asegúrate de tener:</p><ul><li><p><strong>Base de Datos MySQL:</strong> Nombre, usuario y contraseña con privilegios totales.</p></li><li><p><strong>Google reCaptcha v3:</strong> Clave de sitio y clave secreta (vital para frenar el spam).</p></li><li><p><strong>Credenciales SMTP:</strong> Datos de PHPMailer (opcional, pero obligatorio si quieres seriedad).</p></li></ul><p></p><hr><p></p><h3>🛡️ Preparación del Entorno (Permisos de Escritura)</h3><p>El instalador intentará crear la estructura necesaria, pero para evitar bloqueos en el asistente, es una <strong>buena práctica</strong> preparar el directorio <code>storage</code> manualmente si el script no tiene permisos de escritura en la raíz.</p><p><strong>1. Estructura de Almacenamiento:</strong> Si no existen, crea la carpeta <code>storage</code> en la raíz y dentro de ella las siguientes:</p><ul><li><p><code>/storage/avatar</code> (Fotos de perfil)</p></li><li><p><code>/storage/cache</code> (Rendimiento del sistema)</p></li><li><p><code>/storage/logs</code> (Registro de errores)</p></li><li><p><code>/storage/uploads</code> (Archivos y adjuntos)</p></li></ul><blockquote><p><strong>Nota de Seguridad:</strong> Aplica permiso <code>0777</code> a estas carpetas para que el motor de PHPost pueda escribir en ellas. Para el resto de carpetas del sitio, mantén el estándar seguro de <code>0755</code>.</p></blockquote><p><strong>2. Archivos de Configuración:</strong> El instalador escribirá tus credenciales aquí. Asegúrate de que tengan permisos de escritura (<code>0666</code> o <code>0777</code> temporalmente):</p><ul><li><p><code>/config/Config.Application.php</code></p></li><li><p><code>/config/Config.Mailer.php</code></p></li></ul><p></p><hr><p></p><h3>🛠️ Proceso de Instalación Paso a Paso</h3><ol><li><p><strong>Licencia:</strong> Acepta los términos para continuar.</p></li><li><p><strong>Validación de Permisos:</strong> Aquí verás si el sistema logró configurar las carpetas <code>storage</code> y los archivos de <code>config</code>. Si aparece algo en rojo, revisa el paso anterior.</p></li><li><p><strong>Base de Datos:</strong> Introduce tus datos. <strong>Consejo Pro:</strong> El proceso puede tardar un minuto mientras se crean las tablas; no refresques la página.</p></li><li><p><strong>PHPMailer (Recomendado):</strong> No omitas esto. Un sitio que no envía correos de recuperación de contraseña está destinado al fracaso.</p></li><li><p><strong>Configuración del Sitio:</strong> Título, Slogan y Email de contacto. Sé breve y directo para favorecer el <strong>SEO orgánico</strong>.</p></li><li><p><strong>Cuenta de Administrador:</strong> * <strong>Seguridad:</strong> La contraseña debe ser robusta (Mayúscula, número y símbolo).</p><ul><li><p><strong>Punto de vista:</strong> No uses "Admin" como usuario. Es el primer objetivo de ataques de fuerza bruta. Sé original.</p></li></ul></li><li><p><strong>Finalización:</strong> ¡Listo! Tu comunidad está al aire.</p></li></ol><p></p><hr><p></p><h3>💡 Últimos pasos de "Senior Developer"</h3><ul><li><p><strong>Seguridad Crítica:</strong> Una vez finalizado, <strong>elimina la carpeta </strong><code>/install</code> de tu servidor inmediatamente.</p></li><li><p><strong>Optimización:</strong> Entra al Panel de Admin y verifica que el sistema de caché esté funcionando (revisa que se creen archivos en <code>/storage/cache</code>).</p></li><li><p><strong>SEO:</strong> Configura tu <code>robots.txt</code> para que Google empiece a indexar tu contenido de valor.</p></li></ul><p></p>
+Instalar tu comunidad no es solo "subir y hacer clic". Para que tu sitio sea estable, rápido y seguro desde el primer segundo, sigue estos pasos optimizados.
+
+---
+
+## Requisitos Previos (Checklist)
+
+Antes de empezar, asegúrate de tener:
+
+- **Base de Datos MySQL:** Nombre, usuario y contraseña con privilegios totales
+- **Google reCaptcha v3:** Clave de sitio y clave secreta (vital para frenar el spam)
+- **Credenciales SMTP:** Datos de PHPMailer (opcional, pero obligatorio si quieres seriedad)
+
+---
+
+## Preparación del Entorno (Permisos de Escritura)
+
+El instalador intentará crear la estructura necesaria, pero para evitar bloqueos en el asistente, es una **buena práctica** preparar el directorio `storage` manualmente si el script no tiene permisos de escritura en la raíz.
+
+### 1. Estructura de Almacenamiento
+
+Si no existen, crea la carpeta `storage` en la raíz y dentro de ella las siguientes:
+
+| Carpeta | Propósito |
+|---------|-----------|
+| `/storage/avatar` | Fotos de perfil |
+| `/storage/cache` | Rendimiento del sistema |
+| `/storage/logs` | Registro de errores |
+| `/storage/uploads` | Archivos y adjuntos |
+
+> **Nota de Seguridad:** Aplica permiso `0777` a estas carpetas para que el motor de PHPost pueda escribir en ellas. Para el resto de carpetas del sitio, mantén el estándar seguro de `0755`.
+
+### 2. Archivos de Configuración
+
+El instalador escribirá tus credenciales aquí. Asegúrate de que tengan permisos de escritura (`0666` o `0777` temporalmente):
+
+- `/config/Config.Application.php`
+- `/config/Config.Mailer.php`
+
+---
+
+## Proceso de Instalación Paso a Paso
+
+Una vez dentro del instalador (`http://tu-dominio.com/install/`), seguí estos pasos:
+
+| Paso | Nombre | Descripción |
+|------|--------|-------------|
+| 1 | **Verificación** | El sistema chequea si tu servidor cumple los requisitos (PHP version, extensiones, etc.). Si algo falla, ahí te lo dice. |
+| 2 | **Base de Datos** | Ingresá los datos de tu MySQL. El sistema probará la conexión en tiempo real. |
+| 3 | **Datos del Sitio** | Poné el nombre de tu comunidad y la URL. |
+| 4 | **Cuenta Admin** | Creá tu usuario administrador. Usá una contraseña fuerte. |
+| 5 | **Finalización** | El sistema creará todas las tablas y los datos iniciales. |
+
+---
+
+## Post-Instalación (Seguridad)
+
+Una vez que el instalador termina, es **imperativo** que hagas lo siguiente:
+
+1. **Eliminar la carpeta `/install/`:** Por tu seguridad, el instalador te bloqueará el acceso después de la instalación, pero es tu responsabilidad borrar esta carpeta del servidor.
+
+2. **Restaurar permisos:** Cambiá los permisos de los archivos de configuración a un nivel seguro (`0644`).
+
+---
+
+## Después de Instalar
+
+PHPost viene con una configuración por defecto lista para funcionar. Sin embargo, te recomendamos revisar:
+
+- **Panel de Administración:** Accedé con tu cuenta de admin para configurar ajustes avanzados.
+- **SMTP:** Si configuraste PHPMailer, realizá una prueba de envío de correo desde el panel.
+- **reCaptcha v3:** Verificá que el sistema esté detectando la clave en el formulario de registro.
+
+---
+
+¡Listo! Tu comunidad PHPost está en funcionamiento.
